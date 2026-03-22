@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q4 Practice 2</title>
+    <title>Q4 Drill 2</title>
 <style>
     body
     {
@@ -19,45 +19,36 @@
         <h2 style="color: #ec7434; margin-top: 0;">Heat Index Checker</h2>
 
         <details style="text-align: left; font-size: 14px; margin-bottom: 20px; background: #2c2f33; padding: 10px; border-radius: 8px;">       
-            <summary style="cursor: pointer; font-weight: bold; color: #ec7434;">Note:</summary>
-            <p id="instruct" style="margin: 10px 0 0 0; line-height: 1.4; color: #bbb;"></p>
+            <summary style="cursor: pointer; color: #ec7434;">Note:</summary>
+            <p id="instruct" style="color: #bbb;"></p>
         </details>
 
         <div style="text-align: left;">
             <label style="color: #fff;">Degree in °C</label><br>
-            <input type="number" id="temp" placeholder="Input degree value" style="width: 100%; margin: 8px 0 20px 0; padding: 12px; border-radius: 5px; border: 1px solid #444; background: #fff; box-sizing: border-box;"><br>
+            <input type="number" id="temp" placeholder="Input degree value" style="width: 93%; margin: 8px 0 20px 0; padding: 12px; border-radius: 5px; border: 1px solid #444; background: #fff;"><br>
 
             <label style="color: #fff;">Humidity in %</label><br>
-            <input type="number" id="humidity" placeholder="Input percentage value" style="width: 100%; margin: 8px 0 20px 0; padding: 12px; border-radius: 5px; border: 1px solid #444; background: #fff; box-sizing: border-box;"><br>
+            <input type="number" id="humidity" placeholder="Input percentage value" style="width: 93%; margin: 8px 0 20px 0; padding: 12px; border-radius: 5px; border: 1px solid #444; background: #fff;"><br>
 
-            <button onclick="checkHeatIndex()" style="background-color: #ec7434; color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;">Check</button>
+            <button onclick="checkHeatIndex()" style="background-color: #ec7434; color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; width: 100%;">Check</button>
         </div>
     </div>
 
     <script>
-        // Inject the instruction text
         document.getElementById("instruct").innerHTML = "Input the temperature (°C) and humidity (%), then click Check to see the heat index and its status.";
 
         function checkHeatIndex() {
-            // 1. Get the input values
             var temp = parseFloat(document.getElementById('temp').value);
             var humidity = parseFloat(document.getElementById('humidity').value);
 
-            // Validation: Check if inputs are numbers
             if (isNaN(temp) || isNaN(humidity)) {
-                alert("Please enter valid numbers for both fields.");
+                alert("Please enter valid numbers for both.");
                 return;
             }
-
-            // 2. Calculate using your formula: temp + (0.33 * humidity) - 4
             var resultIndex = temp + (0.33 * humidity) - 4;
             
-            // Round to 1 decimal place
-            resultIndex = Math.round(resultIndex * 10) / 10;
 
             var status = "";
-
-            // 3. Determine status based on the calculated resultIndex
             switch (true) {
                 case (resultIndex <= 27):
                     status = "Comfortable / Cool";
@@ -78,7 +69,6 @@
                     status = "Out of range";
             }
 
-            // 4. Output the result
             alert("Heat Index: " + resultIndex + "°C\nStatus: " + status);
         }
     </script>
